@@ -2,17 +2,16 @@
 #define PADDLE_H
 
 #include "raylib.h"
+#include "parameter.h"
 
-class Paddle {
+struct Paddle {
 	Rectangle paddle;
 	const float w = 40, h = 20;
+	Color color;
 
 public:
-	Paddle();
+	Paddle(float x_offset = 0, float y_offset = 0);
 	void DrawPaddle();
-	void setX(float x);
-	void setY(float y);
-	Rectangle getPaddle();
 };
 
 #endif // ! PADDLE_H

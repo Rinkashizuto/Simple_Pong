@@ -5,18 +5,14 @@
 
 int main() {
 
-	Paddle P;
-	Screen S;
-
-	Rectangle Screen = {
-		Screen.width = int(S.width), Screen.height = int(S.height)
-	};
-
-
+	Paddle Player_P(0,250), Com_P(0,-250);
+	Com_P.color = BLUE;
 	
+	int movement_speed = 5;
+	int player_speed = 7;
 
 
-	InitWindow(S.width, S.height, S.Title);
+	InitWindow(ScreenWidth, ScreenHeight, Title);
 
 	SetTargetFPS(60);
 
@@ -25,26 +21,42 @@ int main() {
 		// UPDATES
 
 		if (IsKeyDown(KEY_D)) {
-			P.setX(10);
+			Player_P.paddle.x += player_speed;
 		}
 		if (IsKeyDown(KEY_A)) {
-			P.setX(-10);
+			Player_P.paddle.x -= player_speed;
 		}
+
+		if (Player_P.paddle.x < 0) {
+			Player_P.paddle.x = 0;
+		}
+		if (Com_P.paddle.x < 0) {
+			Com_P.paddle.x = 0;
+			movement_speed = 5;
+		}
+		if (Player_P.paddle.x + Player_P.paddle.width > ScreenWidth) {
+			Player_P.paddle.x = ScreenWidth - Player_P.paddle.width;
+		}
+		if (Com_P.paddle.x + Com_P.paddle.width > ScreenWidth) {
+			Com_P.paddle.x = ScreenWidth - Com_P.paddle.width;
+			movement_speed = -5;
+		}
+
+		Com_P.paddle.x += movement_speed;
 
 		BeginDrawing();
 
 		ClearBackground(RAYWHITE);
 
-		P.DrawPaddle();
+		Player_P.DrawPaddle();
+		Com_P.DrawPaddle();
 
 		EndDrawing();
 	}
 
 	/*
-	
-	SIMPLE TASK : DRAW THE PADDLE (RECTANGLE) FINISHED!
-	EXTRA TASK : MAKE IT MOVE
-	EXTRA TASK IMPLEMENT COLLISION
+
+	TASK : CREATE THE SECOND PADDLE
 
 	*/
 

@@ -1,12 +1,8 @@
 #ifndef PARAMETER_H
 #define PARAMETER_H
 
-struct Screen {
-	float height, width;
-	const char* Title;
-
-	Screen() : height(720), width(1280), Title("TEST") {}
-};
-
+constexpr float ScreenWidth = 700;
+constexpr float ScreenHeight = 1000;
+constexpr const char* Title = "Shii";
 
 #endif // !1
